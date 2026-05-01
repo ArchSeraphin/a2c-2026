@@ -1,3 +1,38 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #FAFAF7;
+    --panel: #FFFFFF;
+    --ink: #0E1410;
+    --ink2: #3A423D;
+    --muted: #7A8079;
+    --hair: #E6E6DF;
+    --green: #0A4D2E;
+    --green-light: #DFF5E6;
+    --yellow: #F5C542;
+    --yellow-soft: #FEF7D8;
+    --accent: #16A34A;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, h4 {
+    margin: 0;
+    letter-spacing: -0.5px;
+  }
+}
