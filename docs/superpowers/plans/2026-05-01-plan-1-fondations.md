@@ -1101,10 +1101,10 @@ git commit -m "feat: add base Blade components (btn, badge, kpi, live-pill, head
 ## Task 9 : Créer le layout public et le layout admin (placeholder Filament)
 
 **Files:**
-- Create: `resources/views/layouts/public.blade.php`
-- Create: `resources/views/layouts/admin.blade.php`
+- Create: `resources/views/components/layouts/public.blade.php`
+- Create: `resources/views/components/layouts/admin.blade.php`
 
-- [ ] **Step 1 : `resources/views/layouts/public.blade.php`**
+- [ ] **Step 1 : `resources/views/components/layouts/public.blade.php`**
 
 ```blade
 <!DOCTYPE html>
@@ -1142,7 +1142,7 @@ git commit -m "feat: add base Blade components (btn, badge, kpi, live-pill, head
 </html>
 ```
 
-- [ ] **Step 2 : `resources/views/layouts/admin.blade.php`** — placeholder, sera remplacé par Filament en Plan 2
+- [ ] **Step 2 : `resources/views/components/layouts/admin.blade.php`** — placeholder, sera remplacé par Filament en Plan 2
 
 ```blade
 <!DOCTYPE html>
@@ -1165,7 +1165,7 @@ git commit -m "feat: add base Blade components (btn, badge, kpi, live-pill, head
 - [ ] **Step 3 : Commit**
 
 ```bash
-git add resources/views/layouts/
+git add resources/views/components/layouts/
 git commit -m "feat: add public and admin layouts"
 ```
 
