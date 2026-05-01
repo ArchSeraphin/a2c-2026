@@ -248,13 +248,23 @@ Expected : projet Laravel créé dans `/tmp/a2c-temp` sans erreur.
 
 - [ ] **Step 3 : Copier le contenu (sauf le `.git` du projet temp et le README qu'on a déjà)**
 
+⚠️ **Important** : `--exclude='.gitignore'` (sans slash) exclurait aussi les `.gitignore` internes Laravel (`bootstrap/cache/.gitignore`, `storage/framework/views/.gitignore`, etc.) qui sont indispensables. On utilise `--exclude='/.gitignore'` (avec slash de tête) pour ne cibler que celui à la racine.
+
 ```bash
 cd "/Users/seraphin/Library/CloudStorage/SynologyDrive/02_Trinity/Projet/github/a2c-2026"
-rsync -a --exclude='.git' --exclude='README.md' --exclude='.gitignore' --exclude='.gitattributes' /tmp/a2c-temp/ ./
+rsync -a --exclude='.git' --exclude='/README.md' --exclude='/.gitignore' --exclude='/.gitattributes' /tmp/a2c-temp/ ./
 rm -rf /tmp/a2c-temp
 ```
 
-Expected : tous les fichiers Laravel apparaissent dans le dossier projet, sans écraser README/.gitignore/.gitattributes existants.
+Expected : tous les fichiers Laravel apparaissent dans le dossier projet, **incluant les `.gitignore` internes** des dossiers `bootstrap/cache/`, `storage/app/`, `storage/framework/*`, `storage/logs/` (sinon les caches Laravel runtime se feront committer par erreur).
+
+Vérifier après rsync :
+
+```bash
+ls bootstrap/cache/.gitignore storage/framework/views/.gitignore storage/logs/.gitignore
+```
+
+Expected : 3 fichiers présents.
 
 - [ ] **Step 4 : Vérifier que Laravel répond**
 
@@ -385,10 +395,15 @@ git commit -m "chore: configure timezone Europe/Paris, locale fr, app name"
 
 ```bash
 composer require pestphp/pest pestphp/pest-plugin-laravel --dev --with-all-dependencies
-php artisan pest:install --no-interaction
 ```
 
-Expected : `Pest installed successfully` + un dossier `tests/` mis à jour avec `Pest.php`.
+⚠️ Pest v3 a retiré la commande `php artisan pest:install` — il faut créer `tests/Pest.php` manuellement à partir du stub fourni :
+
+```bash
+cp vendor/pestphp/pest-plugin-laravel/stubs/Laravel/Pest.php tests/Pest.php
+```
+
+Expected : `tests/Pest.php` présent (stub Laravel officiel, ~25 lignes incluant `uses(\Tests\TestCase::class)->in('Feature')`).
 
 - [ ] **Step 2 : Vérifier que la config Pest fonctionne**
 
