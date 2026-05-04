@@ -6,9 +6,7 @@ use Illuminate\Support\Facades\Cache;
 
 class ProfileBasedSource implements LiveProductionSource
 {
-    public function __construct(private readonly string $profilePath)
-    {
-    }
+    public function __construct(private readonly string $profilePath) {}
 
     public function current(\DateTimeInterface $at): array
     {
@@ -39,13 +37,14 @@ class ProfileBasedSource implements LiveProductionSource
     private function indexFor(\DateTimeInterface $at): int
     {
         $minutes = ((int) $at->format('H')) * 60 + (int) $at->format('i');
+
         return intdiv($minutes, 5);
     }
 
     private function loadProfile(): array
     {
         return Cache::remember(
-            'live_production:profile:' . md5($this->profilePath),
+            'live_production:profile:'.md5($this->profilePath),
             now()->addHour(),
             fn () => json_decode(file_get_contents($this->profilePath), true, 512, JSON_THROW_ON_ERROR)
         );
