@@ -36,7 +36,7 @@ Conserver host (`localhost`), port (3306), nom de base, user, password — à re
 
 1. Plesk > Domain > Git > Add Repository
 2. Type : *Pull from remote repository*
-3. Repository URL : `git@github.com:a2c-energies/website.git` (ou l'URL exacte du repo créé en Task 17)
+3. Repository URL : `git@github.com:ArchSeraphin/a2c-2026.git`
 4. Branche : `develop`
 5. Cible : `httpdocs/`
 6. Mode : *Manual deployment* (pour la première fois) — on bascule sur *Automatic* après validation

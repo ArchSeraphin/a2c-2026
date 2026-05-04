@@ -121,7 +121,7 @@ Composant signature visuel reprenant la live-pill du design system. **Source de 
 
 ### Dépôt & déploiement
 
-- Repo GitHub privé `a2c-energies/website` (à créer).
+- Repo GitHub privé `ArchSeraphin/a2c-2026`.
 - Branches : `main` = prod, `develop` = preprod, `feature/*` pour le dev.
 - **Plesk Git extension** auto-deploy par environnement avec script post-deploy :
   ```

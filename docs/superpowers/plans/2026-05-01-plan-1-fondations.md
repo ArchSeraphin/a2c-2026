@@ -1752,7 +1752,7 @@ Conserver host (`localhost`), port (3306), nom de base, user, password — à re
 
 1. Plesk > Domain > Git > Add Repository
 2. Type : *Pull from remote repository*
-3. Repository URL : `git@github.com:a2c-energies/website.git`
+3. Repository URL : `git@github.com:ArchSeraphin/a2c-2026.git`
 4. Branche : `develop`
 5. Cible : `httpdocs/`
 6. Mode : *Manual deployment* (pour la première fois) — on bascule sur *Automatic* après validation
@@ -1874,12 +1874,12 @@ Aller sur https://github.com/new :
 
 - [ ] **Step 2 (utilisateur) : Récupérer l'URL SSH du repo**
 
-Format : `git@github.com:a2c-energies/website.git` (adapter selon le owner)
+Format : `git@github.com:ArchSeraphin/a2c-2026.git` (adapter selon le owner)
 
 - [ ] **Step 3 (engineer) : Ajouter le remote**
 
 ```bash
-git remote add origin git@github.com:a2c-energies/website.git
+git remote add origin git@github.com:ArchSeraphin/a2c-2026.git
 git remote -v
 ```
 
@@ -2066,7 +2066,7 @@ Refonte du site a2cenergies.fr — Laravel 11 + Filament 3, déployé sur Plesk 
 ## Setup local
 
 ```bash
-git clone git@github.com:a2c-energies/website.git
+git clone git@github.com:ArchSeraphin/a2c-2026.git
 cd website
 composer install
 npm install
@@ -2118,7 +2118,7 @@ git push origin main develop
 - [ ] **Checklist** :
   - [ ] `./vendor/bin/pest` passe (12 tests)
   - [ ] `npm run build` passe
-  - [ ] Repo GitHub `a2c-energies/website` accessible avec branches `main` et `develop`
+  - [ ] Repo GitHub `ArchSeraphin/a2c-2026` accessible avec branches `main` et `develop`
   - [ ] `https://preprod.a2cenergies.fr/healthz` renvoie `{"status":"ok","app":"A2C Énergies"}`
   - [ ] `https://preprod.a2cenergies.fr/` renvoie la home placeholder avec header, footer, fonts Inter chargées
   - [ ] Auto-deploy fonctionne (push develop → mise à jour preprod en <60s)
