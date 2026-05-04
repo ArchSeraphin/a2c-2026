@@ -261,10 +261,10 @@ Expected : tous les fichiers Laravel apparaissent dans le dossier projet, **incl
 Vérifier après rsync :
 
 ```bash
-ls bootstrap/cache/.gitignore storage/framework/views/.gitignore storage/logs/.gitignore
+ls bootstrap/cache/.gitignore storage/framework/views/.gitignore storage/logs/.gitignore database/.gitignore
 ```
 
-Expected : 3 fichiers présents.
+Expected : 4 fichiers présents.
 
 - [ ] **Step 4 : Vérifier que Laravel répond**
 
